@@ -1,0 +1,3055 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nextgen Portfolio</title>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        /* RESET DASAR */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+   background-attachment: scroll;
+  background: radial-gradient(circle at top, #000);
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: -2;   /* di belakang video */
+}
+
+
+/* Container video background */
+.video-bg {
+  justify-content: center;
+  align-items: center;
+    position: absolute;      /* menempel di layar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;          /* letakkan di belakang konten */
+}
+
+/* Videonya */
+.video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;    /* agar full screen */
+}
+
+/* Konten di atas video */
+.content {
+    position: relative;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+
+
+/* HEADER HOLDER */
+header {
+  position: sticky;
+  top: 20px;     /* jarak dari atas saat menempel */
+  z-index: 10;       /* masih ikut scroll */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+  z-index: 10;              /* lebih tinggi */
+  background: transparent;  /* OPTIONAL */
+}
+
+
+
+/* WRAPPER NAVBAR */
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 10px 14px;
+
+  max-width: 700px;   /* biar tidak terlalu panjang di layar lebar */
+  width: 100%;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(0, 0, 0, 0.3)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 40px;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.05),
+    0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* LOGO */
+/* LOGO - versi lebih jelas & tajam */
+header img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+
+  padding: 6px;
+  border-radius: 50%;
+
+  /* membuat gambar terlihat lebih terang & tajam */
+  filter: contrast(1.2) brightness(1.1) saturate(1.1);
+
+  /* efek glass ring di sekeliling logo */
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.25),
+    rgba(0,0,0,0.6)
+  );
+
+  border: 1px solid rgba(255,255,255,0.35);
+
+  /* glow halus agar terlihat fokus */
+  box-shadow:
+    0 0 8px rgba(255,255,255,0.25),
+    inset 0 0 6px rgba(0,0,0,0.6);
+}
+
+/* Efek hover kecil (premium look) */
+
+
+/* ========================================
+   DESKTOP (DEFAULT)
+======================================== */
+
+/* NAV DESKTOP */
+nav {
+  display: flex;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+  align-items: center;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #bbb;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 6px 8px;
+  transition: 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #fff;
+}
+
+/* HAMBURGER HILANG DI DESKTOP */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+/* AGENCY NAME (DESKTOP) */
+.agency-name {
+  display: none;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+
+/* ========================================
+   TABLET & HP (<=900px)
+======================================== */
+@media (max-width: 900px) {
+
+  .nav-wrapper {
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-radius: 25px;
+
+    
+  }
+
+  /* HAMBURGER MUNCUL */
+  .hamburger {
+    display: block;
+  }
+
+  /* HAPUS display:none karena menghalangi mobile nav */
+  nav ul {
+    gap: 20px; /* tetap aman */
+    
+  }
+}
+
+/* ========================================
+   MOBILE MODE (<=768px)
+======================================== */
+@media (max-width: 768px) {
+
+  /* WRAPPER MOBILE */
+  header > div {
+    width: 92%;
+    justify-content: space-between;
+  }
+
+  /* AGENCY NAME MUNCUL DI HP */
+  .agency-name {
+    display: flex;
+    font-size: 18px;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(137, 78, 255, 0.7);
+    text-shadow:
+      0 0 18px rgba(137, 78, 255, 0.7),
+      0 0 35px rgba(137, 78, 255, 0.4);
+  }
+
+  /* -----------------------------
+     MOBILE NAV (Slide Down)
+     seluruh kontainer NAV digeser
+  ----------------------------- */
+@media (max-width: 768px) {
+
+  /* NAV MOBILE (muncul dari bawah wrapper nav-wrapper) */
+  nav {
+    position: absolute;
+    top: 100%; /* tepat di bawah nav-wrapper */
+    left: 0;
+
+    width: 100%;
+    height: 0; /* awalnya tertutup */
+
+    overflow: hidden;
+    background: rgba(15,15,20,0.95);
+    backdrop-filter: blur(18px);
+
+    display: flex;
+    justify-content: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.45s ease-in-out;
+
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    z-index: 500;
+
+    padding: 10px 18px;
+    border-radius: 25px;
+  }
+
+  /* NAV AKTIF - turun dari bawah wrapper */
+  nav.active {
+    height: 290px;      /* tinggi drop-down */
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* LIST MOBILE */
+  nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    text-align: center;
+    padding-top: 10px;
+  }
+}
+
+
+  /* HAMBURGER DI DEPAN NAV */
+  .hamburger {
+    display: block;
+    font-size: 30px;
+    color: white;
+    z-index: 1000;
+  }
+}
+
+
+
+
+#hero {
+    text-align: center;
+    padding: 260px 0px 234px;
+    position: relative;
+    animation: heroFade 1.2s ease forwards;
+    scroll-margin-top: 110px;
+    
+}
+
+/* BADGE */
+#hero .hero-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    margin-bottom: 25px;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+#hero .hero-badge span {
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    color: #d8d2ff;
+}
+
+/* TITLE */
+#hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    color: #ffffff;
+
+    /* glow futuristik */
+    text-shadow:
+        0 0 18px rgba(137, 78, 255, 0.7),
+        0 0 35px rgba(137, 78, 255, 0.4);
+    
+    animation: fadeUp 1.2s ease 0.2s forwards;
+    opacity: 0;
+}
+
+/* DIVIDER GARIS KIRI-KANAN */
+#hero .hero-divider {
+    width: 100%;
+    margin: 20px 0 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+#hero .hero-divider span {
+    width: 85px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #b188ff, transparent);
+    display: inline-block;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.4s forwards;
+}
+
+/* DESCRIPTION */
+#hero p {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #cfc6e9;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.6s forwards;
+}
+
+/* BUTTON WRAPPER */
+#hero .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* BLUR GLASS BUTTON */
+#hero .btn-glass {
+    padding: 12px 28px;
+    border-radius: 35px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.8s forwards;
+}
+
+#hero .btn-glass:hover {
+    background: rgba(255,255,255,0.18);
+}
+
+/* GRADIENT BUTTON */
+#hero .btn-gradient {
+    padding: 12px 28px;
+    border-radius: 35px;
+    text-decoration: none;
+    font-size: 15px;
+    color: #fff;
+    background: linear-gradient(90deg, #8253ff, #ff4dd5);
+    transition: 0.3s;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 1.0s forwards;
+}
+
+#hero .btn-gradient:hover {
+    filter: brightness(1.15);
+}
+
+/* =========================== */
+/*        ANIMATIONS          */
+/* =========================== */
+
+@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* ============================
+   ABOUT WRAPPER
+=============================*/
+#About {
+  position: relative;
+  padding: 170px 6vw;
+  min-height: 120vh;
+  overflow: hidden;
+  isolation: isolate;
+   margin-top: 0;
+    background:
+    radial-gradient(circle at top left, #5f00ff44, #000 40%),
+    radial-gradient(circle at bottom right, #00d9ff33, #000 40%),
+    #000
+
+}
+
+/* ============================
+   MAIN FLEX LAYOUT
+=============================*/
+.about-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 90px;
+  position: relative;
+  z-index: 1;
+  
+  
+}
+
+/* ============================
+   TEXT
+=============================*/
+.about-text {
+  width: 50%;
+  position: relative;
+  color: #e8e8e8;
+}
+
+.about-text h1 {
+  font-size: 70px;
+  letter-spacing: 8px;
+  font-weight: 800;
+   color: #f4f2f266;
+  position: absolute;
+  top: -90px;
+  left: 50px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-text p {
+  font-size: 18px;
+  line-height: 1.65;
+  opacity: 0.9;
+  margin-bottom: 28px;
+}
+
+/* ============================
+   GLASS CARD (DESKRIPSI)
+=============================*/
+.about-card {
+  width: 100%;
+  padding: 26px 28px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 20px rgba(255,255,255,0.04),
+    0 12px 40px rgba(0,0,0,0.6);
+
+  color: #e6e6e6;
+  font-size: 16px;
+  line-height: 1.55;
+  opacity: 0.95;
+
+  animation: fadeCard 1.4s ease forwards;
+  transform: translateY(20px);
+  opacity: 0;
+}
+
+@keyframes fadeCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================
+   ILLUSTRATION
+=============================*/
+.about-illustration {
+  width: 50%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.about-illustration img {
+  width: 500px;
+  height: auto;
+  filter: drop-shadow(0 18px 50px rgba(0,0,0,0.6));
+  animation: floatImg 5s ease-in-out infinite alternate;
+}
+
+@keyframes floatImg {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-22px); }
+}
+
+.pricing-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* SECTION SERVICES */
+.features {
+     width: 100%;
+    min-height: 100vh; /* biar section setinggi layar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+    radial-gradient(circle at top left, #5f00ff44, #000 40%),
+    radial-gradient(circle at bottom right, #00d9ff33, #000 40%),
+    #000
+}
+
+/* WRAPPER */
+.services-wrapper {
+    width: 100%;
+}
+
+/* TITLE */
+.services-text {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.services-text h1 {
+  font-size: 70px;
+  letter-spacing: 8px;
+  font-weight: 800;
+  color: #f4f2f266;
+  position:relative;
+  top: 0px;
+  left: 50px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.services-text p {
+  position: absolute;
+  top: 30px;         /* Jarak dari atas */
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #e6e6e6;
+  font-size: 20px;
+   white-space: nowrap;
+}
+
+.parent-section {
+  position: relative;
+}
+
+/* CARD CONTAINER */
+.services-wrapper {
+    display: flex;
+    flex-direction: row;   /* ini yang membuat horizontal */
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+      
+}
+
+
+/* GLASS CARD */
+.card-glass {
+    width: 330px;
+    height: 430px;
+    padding: 28px;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(255, 255, 255, 0.01)
+    );
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 
+        0 0 30px rgba(161, 96, 255, 0.15),
+        inset 0 0 20px rgba(255,255,255,0.04);
+    
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    
+
+    transition: 0.4s ease;
+}
+
+/* Hover effect */
+.card-glass:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 0 50px rgba(161, 96, 255, 0.45),
+        inset 0 0 25px rgba(255,255,255,0.08);
+}
+
+/* TOP CONTENT */
+.card-top {
+    z-index: 2;
+}
+
+.icon ion-icon {
+    font-size: 28px;
+    color: #a16cff;
+    margin-bottom: 14px;
+}
+
+
+.card-top h3 {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.card-top p {
+    color: #bcb8d1;
+    font-size: 14.8px;
+    line-height: 1.6;
+}
+
+/* IMAGE SECTION */
+.card-image {
+    width: 100%;
+    display: flex;
+    justify-content: flex;
+    align-items: flex-end;
+}
+
+.card-image img {
+    width: 180px;
+    filter: drop-shadow(0 0 25px rgba(163, 96, 255, 0.7));
+    transform: rotate(-8deg);
+    transition: .4s ease;
+}
+
+/* Animation on hover */
+.card-glass:hover img {
+    transform: rotate(0deg) scale(1.08) translateY(-10px);
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 920px) {
+    .services-wrapper {
+        flex-direction: column; /* jadi ke bawah */
+        align-items: center;
+    }
+
+    .card-glass {
+    width: 330px;
+    min-height: 430px;
+    padding: 28px;
+    }
+
+    .card-image img {
+        width: 150px;
+    }
+}
+
+
+
+/* ================================
+      PORTFOLIO SECTION
+================================ */
+
+#portfolio {
+  
+  min-height: 100vh;
+  padding: 120px 9%;
+  background:
+    radial-gradient(circle at top left, #5f00ff44, #000 40%),
+    radial-gradient(circle at bottom right, #00d9ff33, #000 40%),
+    #000;
+  color: #fff;
+  overflow: visible;
+}
+
+.portfolio-text {
+  width: 50%;
+  position: absolute;
+  color: #e8e8e8;
+}
+
+.portfolio-text h1 {
+  font-size: 70px;
+  letter-spacing: 8px;
+  font-weight: 800;
+   color: #f4f2f266;
+  position: absolute;
+  top: -30px;
+  left: 450px;
+  pointer-events: none;
+  user-select: none;
+}
+
+
+.portfolio-header {
+  position: relative;
+}
+
+.portfolio-header p {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+/* ================================
+      PROJECT ITEM
+================================ */
+
+.glass-card {
+    width: 320px;
+    height: 380px;
+    border-radius: 24px;
+    padding: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.01)
+    );
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+
+    transition: 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    transform: translateY(-18px) scale(1.04);
+    box-shadow: 
+        0 0 55px rgba(140, 0, 255, 0.8),
+        inset 0 0 25px rgba(255,255,255,0.08);
+
+    border: 1px solid #a16cff;
+}
+
+.glass-image {
+    width: 1000%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.discord-img {
+     width: 320px;
+    height: 380px;
+    display: flex;
+    justify-content: center;
+}
+
+.plan-img {
+    width: 300px;
+    height: 270px;
+    object-fit: cover; 
+    border-radius: 15px;
+}
+
+.website1-img {
+    width: 320px;
+    height: 1200px;
+    display: flex;
+    justify-content: center;
+}
+
+.glass-card:hover img {
+    transform: scale(1.08);
+}
+
+.glass-content {
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    padding: 50px;
+    width: 100%;
+    background: rgba(10,10,20,0.75);
+    backdrop-filter: blur(12px);
+    transition: 0.5s ease;
+    border-radius: 0 0 24px 24px;
+}
+
+.glass-card:hover .glass-content {
+    bottom: 0;
+}
+
+.glass-content h3 {
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.glass-content p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.portfolio-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* ⬅ 4 sejajar */
+  gap: 40px;
+  margin-top: 120px;
+}
+
+@media (max-width: 1200px){
+  .portfolio-grid{
+    grid-template-columns: repeat(2, 1fr); /* jadi 2 kolom */
+  }
+}
+
+@media (max-width: 600px){
+  .portfolio-grid{
+    grid-template-columns: 1fr; /* jadi 1 kolom */
+  }
+}
+
+.glass-wrap{
+  display: flex;
+  gap: 40px;
+  padding: 15px 30px;
+  border-radius: 50px;
+
+  /* liquid glass effect */
+  background: linear-gradient(135deg,
+      rgba(255,255,255,0.15),
+      rgba(255,255,255,0.03)
+  );
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  border: 1px solid rgba(255,255,255,0.15);
+  
+
+  width: fit-content;
+  margin: auto; /* biar ke tengah */
+}
+
+/* ============================
+           FOOTER SECTION - LOGO SKILL
+        =============================*/
+  /* ============================
+   GLASS NEON TECH STACK
+=============================*/
+
+.glass-center {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 10px 10px;  /* Padding atas dikurangi untuk naik posisi */
+    position: relative;
+    margin-top: 40px;  /* Naik 60px dari posisi normal */
+}
+
+.glass-wrap {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* GLASS ITEM */
+.glass-item {
+    width: 40px;
+    height: 40px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    
+    position: relative;
+    
+    background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.02)
+    );
+    
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    
+    cursor: pointer;
+}
+
+/* NEON GLOW EFFECT (hidden by default) */
+.glass-item::before {
+    content: '';
+    position: absolute;
+    
+}
+
+/* HOVER EFFECTS */
+.glass-item:hover {
+    background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.12),
+        rgba(138, 43, 226, 0.08)
+    );
+}
+
+.glass-item:hover::before {
+    opacity: 1;
+}
+
+/* ION-ICON */
+.glass-item ion-icon {
+    font-size: 56px;
+    color: #a16cff;
+}
+
+/* IMAGE */
+.glass-item img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(161, 108, 255, 0.4));
+}
+
+
+
+/* TEXT LABEL */
+.glass-item span {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.5px;
+}
+
+.glass-item:hover span {
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+
+/* ============================
+           PRICING SECTION - PIXEL PERFECT
+        =============================*/
+        #pricing {
+            position: relative;
+            padding: 120px 6vw 120px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at top left, #5f00ff44, #000 40%),
+                radial-gradient(circle at bottom right, #00d9ff33, #000 40%),
+                #000;
+        }
+
+        /* TITLE */
+        #pricing h1 {
+            font-size: 70px;
+            letter-spacing: 8px;
+            font-weight: 800;
+            color: #f4f2f266;
+            text-align: center;
+            margin-bottom: 80px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* CARD WRAPPER */
+        .pricing-cards {
+            display: flex;
+            gap: 28px;
+            justify-content: center;
+            align-items: stretch;
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+        }
+
+        /* BASE CARD STYLE */
+        .card.plan {
+            width: 380px;
+            min-height: 720px;
+            max-height: 720px;
+            padding: 40px 32px;
+            border-radius: 20px;
+            position: relative;
+            overflow: visible;
+            
+            background: linear-gradient(
+                160deg,
+                rgba(255, 255, 255, 0.06),
+                rgba(255, 255, 255, 0.02)
+            );
+            
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.03);
+            
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* CENTER CARD (Featured) */
+        .card.plan.center {
+            z-index: 2;
+         
+            
+        }
+
+        /* GLOW EFFECT (hidden by default) */
+        .card.plan::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(
+                135deg,
+                rgba(138, 43, 226, 0.6),
+                rgba(99, 102, 241, 0.6)
+            );
+            border-radius: 20px;
+            filter: blur(24px);
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.5s ease;
+        }
+
+        /* HOVER EFFECTS */
+        .card.plan:hover {
+            transform: translateY(-8px);
+            border-color: rgba(138, 43, 226, 0.5);
+            box-shadow: 
+                0 20px 60px rgba(138, 43, 226, 0.35),
+                0 0 80px rgba(138, 43, 226, 0.2),
+                inset 0 0 30px rgba(255, 255, 255, 0.06);
+        }
+
+        .card.plan:hover::before {
+            opacity: 1;
+        }
+
+        /* POPULAR BADGE */
+        .popular-badge {
+            position: absolute;
+            top: 24px;
+            left: 32px;
+            background: linear-gradient(135deg, #7c3aed, #6366f1);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            z-index: 10;
+        }
+
+        /* SPARKLES */
+        .sparkle {
+            position: absolute;
+            color: rgba(138, 43, 226, 0.5);
+            font-size: 18px;
+            animation: sparkle 2.5s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle-1 {
+            top: 140px;
+            right: 80px;
+        }
+
+        .sparkle-2 {
+            top: 170px;
+            right: 50px;
+            font-size: 14px;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(0.8) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.3) rotate(180deg);
+            }
+        }
+
+        /* CARD HEADER */
+        .card-header {
+            margin-bottom: 24px;
+        }
+
+        .card-header h3 {
+            font-size: 16px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .price-section .price {
+            font-size: 53px;
+            font-weight: 400;
+            color: #ffffff;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .price-section .period {
+            font-size: 20px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .plan-description {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        /* BUTTON */
+        .btn {
+            width: 100%;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 40px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-primary:hover {
+           
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* FEATURES SECTION */
+        .card-features {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 32px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .features-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 8px;
+            flex-shrink: 0;
+        }
+
+        .features-subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 24px;
+            flex-shrink: 0;
+        }
+
+        .features-subtitle .highlight {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* FEATURES LIST */
+        .features-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            padding-right: 8px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            flex: 1;
+        }
+
+        /* Custom Scrollbar */
+        .features-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .features-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .features-list::-webkit-scrollbar-thumb {
+            background: rgba(138, 43, 226, 0.4);
+            border-radius: 10px;
+        }
+
+        .features-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(138, 43, 226, 0.6);
+        }
+
+        .feature-item {
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.5;
+            transition: color 0.3s ease;
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Checkmark icon */
+        .feature-item::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(138, 43, 226, 0.2);
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            border-radius: 50%;
+            color: #a16cff;
+            font-size: 11px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .card.plan:hover .feature-item {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .card.plan:hover .feature-item::before {
+            background: rgba(138, 43, 226, 0.4);
+            border-color: rgba(138, 43, 226, 0.6);
+            box-shadow: 0 0 12px rgba(138, 43, 226, 0.4);
+        }
+
+        /* ============================
+           RESPONSIVE DESIGN
+        =============================*/
+
+        /* TABLET */
+        @media (max-width: 1024px) {
+            .pricing-cards {
+                gap: 24px;
+            }
+            
+            .card.plan {
+                width: 340px;
+                min-height: 700px;
+                max-height: 700px;
+                padding: 32px 28px;
+            }
+            
+            .feature-item {
+                font-size: 13.5px;
+                padding-left: 28px;
+                margin-bottom: 12px;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            #pricing {
+                padding: 80px 20px;
+            }
+            
+            #pricing h1 {
+                font-size: 48px;
+                margin-bottom: 60px;
+            }
+            
+            .pricing-cards {
+                flex-direction: column;
+                gap: 32px;
+                align-items: center;
+            }
+            
+            .card.plan {
+                width: 100%;
+                max-width: 380px;
+                min-height: 650px;
+                max-height: 650px;
+            }
+            
+            .card.plan.center {
+                border: 1px solid rgba(138, 43, 226, 0.4);
+            }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 480px) {
+            #pricing h1 {
+                font-size: 36px;
+                letter-spacing: 4px;
+            }
+            
+            .card.plan {
+                padding: 28px 24px;
+            }
+            
+            .price-section .price {
+                font-size: 56px;
+            }
+        }
+        
+        :root {
+            --neon-purple: rgba(138, 43, 226, 0.6);
+            --neon-blue: rgba(99, 102, 241, 0.5);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .testimonials-section {
+            position: relative;
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        /* Ambient Glow */
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--neon-purple), transparent 70%);
+            filter: blur(100px);
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .testimonials-section::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--neon-blue), transparent 70%);
+            filter: blur(120px);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .section-header {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .section-title .highlight {
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 300;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 20px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.4);
+            border-color: rgba(138, 43, 226, 0.5);
+        }
+
+        .testimonials-container {
+            position: relative;
+            z-index: 1;
+            cursor: grab;
+        }
+
+        .testimonials-container:active {
+            cursor: grabbing;
+        }
+
+        .testimonials-wrapper {
+            display: flex;
+            gap: 28px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding: 10px 0;
+        }
+
+        .testimonials-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-card {
+            min-width: calc(33.333% - 19px);
+            scroll-snap-align: start;
+            background: linear-gradient(
+                160deg,
+                rgba(255, 255, 255, 0.08),
+                rgba(255, 255, 255, 0.03)
+            );
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 40px 32px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(
+                135deg,
+                rgba(138, 43, 226, 0.4),
+                rgba(99, 102, 241, 0.4)
+            );
+            border-radius: 24px;
+            filter: blur(20px);
+            opacity: 0;
+            z-index: -1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .testimonial-card:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .testimonial-card:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .testimonial-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .kartu-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .client-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .company-logo {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .company-logo img {
+            height: 18px;
+            opacity: 0.8;
+        }
+
+        .quote-icon {
+            font-size: 32px;
+            color: rgba(138, 43, 226, 0.5);
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 20px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .client-info {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 24px;
+        }
+
+        .client-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .client-position {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.4;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .testimonial-card {
+                min-width: calc(50% - 14px);
+            }
+
+            .section-title {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .testimonials-section {
+                padding: 60px 20px;
+            }
+
+            .section-title-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+            }
+
+            .testimonial.section-title {
+                font-size: 32px;
+            }
+
+            .testimonial-card {
+                min-width: 90%;
+            }
+
+            .testimonial-text {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .testimonial-card {
+                min-width: 100%;
+                padding: 32px 24px;
+            }
+
+            .section-title {
+                font-size: 28px;
+                
+            }
+
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+
+ /* Process Section */
+        .process-section {
+            position: relative;
+            padding: 120px 40px 100px;
+            overflow: hidden;
+        }
+
+        /* Background Effects */
+        .process-section::before {
+            content: '';
+            position: absolute;
+            right: -10%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(147, 51, 234, 0.4) 0%, transparent 70%);
+            filter: blur(60px);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .process-section::after {
+            content: '';
+            position: absolute;
+            left: -10%;
+            bottom: 10%;
+            width: 45%;
+            height: 60%;
+            background: radial-gradient(ellipse at center, rgba(147, 51, 234, 0.35) 0%, transparent 70%);
+            filter: blur(70px);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* Background Title (Process) */
+        .section-bg-title {
+          font-size: 70px;
+            letter-spacing: 8px;
+            font-weight: 800;
+            color: #f4f2f266;
+            text-align: center;
+            margin-bottom: 20px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Process Wrapper */
+        .process-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .section-header p {
+            font-size: 20px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.3px;
+        }
+
+        /* Process Container (Grid) */
+        .process-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px 35px;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        /* Process Card Base */
+        .process-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(40, 25, 65, 0.45), rgba(25, 15, 45, 0.35));
+            backdrop-filter: blur(30px);
+            border: 1.5px solid rgba(147, 85, 220, 0.3);
+            border-radius: 28px;
+            padding: 42px 38px 40px;
+            min-height: 235px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .process-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 12px 40px rgba(147, 51, 234, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Cut Corner Effects */
+        /* Card 1 - Top Right Cut */
+        .process-card:nth-child(1) {
+            border-top-right-radius: 4px;
+        }
+
+        .process-card:nth-child(1)::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 50px 50px 0;
+            border-color: transparent rgba(10, 5, 21, 1) transparent transparent;
+            z-index: 2;
+        }
+
+        .process-card:nth-child(1)::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            right: -1px;
+            width: 52px;
+            height: 52px;
+            background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.25), transparent 70%);
+            box-shadow: 
+                -5px 5px 20px rgba(147, 51, 234, 0.4),
+                -2px 2px 15px rgba(168, 85, 247, 0.3);
+            clip-path: polygon(100% 0, 100% 100%, 0 0);
+            border-top-right-radius: 4px;
+            filter: blur(2px);
+        }
+
+        /* Card 2 - Bottom Left Cut */
+        .process-card:nth-child(2) {
+            border-bottom-left-radius: 4px;
+        }
+
+        .process-card:nth-child(2)::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 0 50px 50px;
+            border-color: transparent transparent rgba(10, 5, 21, 1) transparent;
+            z-index: 2;
+        }
+
+        .process-card:nth-child(2)::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: -1px;
+            width: 52px;
+            height: 52px;
+            background: radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.25), transparent 70%);
+            box-shadow: 
+                5px -5px 20px rgba(147, 51, 234, 0.4),
+                2px -2px 15px rgba(168, 85, 247, 0.3);
+            clip-path: polygon(0 100%, 100% 100%, 0 0);
+            border-bottom-left-radius: 4px;
+            filter: blur(2px);
+        }
+
+        /* Card 3 - Top Left Cut */
+        .process-card:nth-child(3) {
+            border-top-left-radius: 4px;
+        }
+
+        .process-card:nth-child(3)::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 50px 0 0 50px;
+            border-color: rgba(10, 5, 21, 1) transparent transparent transparent;
+            z-index: 2;
+        }
+
+        .process-card:nth-child(3)::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 52px;
+            height: 52px;
+            background: radial-gradient(circle at top left, rgba(168, 85, 247, 0.25), transparent 70%);
+            box-shadow: 
+                5px 5px 20px rgba(147, 51, 234, 0.4),
+                2px 2px 15px rgba(168, 85, 247, 0.3);
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+            border-top-left-radius: 4px;
+            filter: blur(2px);
+        }
+
+        /* Card 4 - Bottom Right Cut */
+        .process-card:nth-child(4) {
+            border-bottom-right-radius: 4px;
+        }
+
+        .process-card:nth-child(4)::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 50px 50px 0 0;
+            border-color: transparent rgba(10, 5, 21, 1) transparent transparent;
+            z-index: 2;
+        }
+
+        .process-card:nth-child(4)::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 52px;
+            height: 52px;
+            background: radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.25), transparent 70%);
+            box-shadow: 
+                -5px -5px 20px rgba(147, 51, 234, 0.4),
+                -2px -2px 15px rgba(168, 85, 247, 0.3);
+            clip-path: polygon(100% 100%, 100% 0, 0 100%);
+            border-bottom-right-radius: 4px;
+            filter: blur(2px);
+        }
+
+        /* Step Number */
+        .step-number {
+            font-size: 68px;
+            font-weight: 700;
+            line-height: 0.95;
+            margin-bottom: 22px;
+            color: #ffffff;
+            letter-spacing: -1px;
+            display: block;
+        }
+
+        /* Card Title */
+        .process-card h3 {
+            font-size: 23px;
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: 16px;
+            color: #ffffff;
+            letter-spacing: -0.2px;
+        }
+
+        /* Card Description */
+        .process-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 400;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .process-section {
+                padding: 80px 20px 60px;
+            }
+
+            .section-bg-title {
+                font-size: 100px;
+            }
+
+            .section-header {
+                margin-bottom: 50px;
+            }
+
+            .section-header h2 {
+                font-size: 32px;
+            }
+
+            .section-header p {
+                font-size: 16px;
+            }
+
+            .process-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .process-card {
+                padding: 35px 30px;
+                min-height: 200px;
+            }
+
+            .step-number {
+                font-size: 52px;
+                margin-bottom: 18px;
+            }
+
+            .process-card h3 {
+                font-size: 20px;
+                margin-bottom: 14px;
+            }
+
+            .process-card p {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-bg-title {
+                font-size: 70px;
+            }
+        }
+
+        /* contact */
+
+    .body-contact {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(ellipse at center, #2e1a3a 0%, #110a1a 50%, #000000 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    }
+
+    .body-contact::before {
+    content: 'CONTACT';
+    position: absolute;
+    font-size: 280px;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.02);
+    letter-spacing: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    white-space: nowrap;
+    }
+
+        .decorative-lines {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.line {
+    position: absolute;
+    stroke: rgba(255, 255, 255, 0.05);
+    stroke-width: 1;
+    fill: none;
+}
+
+/* MAIN SECTION */
+.contact-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    position: relative;
+    z-index: 1;
+}
+
+/* LEFT SIDE */
+.left-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 50px;
+    width: fit-content;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+}
+
+
+
+.heading h1 {
+    font-size: 56px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.heading p {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+}
+
+/* CONTACT CARDS */
+.contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.contact-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 24px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.contact-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.contact-card-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.contact-icon {
+    width: 46px;
+    height: 46px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: white;
+    stroke-width: 2;
+    fill: none;
+}
+
+.contact-info h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-info p {
+    font-size: 15px;
+    color: white;
+}
+
+.arrow-button {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.arrow-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.arrow-button svg {
+  
+    width: 20px;
+    height: 20px;
+    stroke: white;
+    stroke-width: 2;
+    stroke: white;
+}
+
+/* RIGHT FORM */
+.form-container {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input,
+textarea {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 22px 26px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+textarea {
+    min-height: 200px;
+}
+
+.submit-button {
+    background: white;
+    color: black;
+    border-radius: 16px;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-button:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 968px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+}
+
+        
+    </style>
+</head>
+
+<body>
+    <div class="video-bg">
+        <video autoplay muted loop>
+            <source src="12700009_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+    </div>
+    <header class="nav-container">
+        <div class="nav-wrapper">
+
+            <img src="nextgen-removebg-preview-removebg-preview.png" alt="logo-nextgen">
+
+            <span class="agency-name">NextGen </span>
+
+            <nav id="navMenu">
+                <ul>
+                    <li><a href="#About">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#pricing">Price</a></li>
+                    <li><a href="#testimonial">Testimonials</a></li>
+                    <li><a href="#process">Process</a></li>
+                </ul>
+            </nav>
+
+            <div class="hamburger" id="hamburger">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+        <section id="hero">
+            <div>
+                <h1>NEXTGEN CREATIVE TECH</h1>
+
+                <div class="hero-divider">
+                    <span></span><span></span>
+                </div>
+
+                <p>“Building the Next Generation of Digital Experiences</p>
+
+                <div class="hero-buttons">
+                    <a href="#" class="btn-glass">Chat Now</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- About -->
+
+
+    <section id="About">
+        <div class="about-wrapper">
+
+            <div class="about-text">
+                <h1>ABOUT</h1>
+
+                <p>
+                        NextGen Agency merupakan penyedia layanan teknologi yang berfokus pada pengembangan solusi digital
+                    terpadu. Kami menyediakan layanan pembuatan website profesional,
+                    pengelolaan dan pengembangan server Discord, pembuatan bot custom, serta berbagai kebutuhan
+                    teknologi lainnya yang mendukung operasional dan pertumbuhan bisnis modern.
+                </p>
+
+                <div class="about-card">
+                    <p>
+                            Kami meyakini bahwa inovasi adalah fondasi utama dalam membangun masa depan. Oleh karena itu, setiap layanan yang kami tawarkan dirancang dengan standar tinggi, mengutamakan ketepatan,
+                        keamanan, serta performa jangka panjang. Melalui pendekatan berbasis data, desain yang terstruktur, dan pemahaman terhadap kebutuhan klien, kami berkomitmen memberikan solusi digital yang efektif dan berkelanjutan.
+                    </p>
+                    <p>
+                            Visi kami adalah menjadi mitra teknologi yang dapat diandalkan oleh brand, komunitas, maupun organisasi yang membutuhkan sistem digital yang kuat dan terintegrasi. Dengan kompetensi di bidang pengembangan web, automasi, 
+                        serta sistem komunitas digital, kami membantu klien membangun identitas, meningkatkan efisiensi, dan memperluas jangkauan melalui pemanfaatan teknologi terkini.
+                    </p>
+                </div>
+            </div>
+
+            <div class="about-illustration">
+                <div class="glow-circle"></div>
+                <div class="glow-inner"></div>
+
+                <img src="nextgen-removebg-preview-removebg-preview.png" alt="illustration">
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- Services -->
+
+
+    <section class="features" id="services">
+        <div class="services-text">
+
+            <h1>SERVICE</h1>
+
+        </div>
+
+        <div class="services-wrapper">
+
+            <div class="card-glass">
+                <div class="card-top">
+                    <div class="icon">
+                        <ion-icon name="code-slash-outline"></ion-icon>
+                    </div>
+                    <h3>Pembuatan Website</h3>
+                    <p>
+                        Kami merancang dan mengembangkan website modern, cepat, dan responsif untuk meningkatkan
+                        kredibilitas brand dan performa bisnismu secara online.
+                    </p>
+                </div>
+                <div class="card-image">
+                    <!-- Ganti src dengan gambar milikmu -->
+                    <img src="bahan_2-removebg-preview.png" alt="blob image">
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-glass">
+                <div class="card-top">
+                    <div class="icon">
+                        <ion-icon name="logo-discord"></ion-icon>
+                    </div>
+                    <h3>Pembuatan & Setup Server Discord</h3>
+                    <p>
+                        Kami membangun server Discord profesional, terstruktur, dan siap digunakan untuk komunitas, tim,
+                        maupun bisnis digital.
+                    </p>
+                </div>
+                <div class="card-image">
+                    <img src="bahan_3-removebg-preview.png" alt="blob image">
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-glass">
+                <div class="card-top">
+                    <div class="icon">
+                        <ion-icon name="logo-web-component"></ion-icon>
+                    </div>
+                    <h3>Pembuatan Bot Custom</h3>
+                    <p>
+                        Kami membuat bot Discord custom sesuai kebutuhanmu - otomatisasi, moderasi, sistem level, hingga
+                        fitur bisnis berbasis API.
+                    </p>
+                </div>
+                <div class="card-image">
+                    <img src="bahan_1-removebg-preview.png" alt="blob image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PORTFOLIO PAGE -->
+    <main id="portfolio">
+
+        <div class="portfolio-text">
+
+            <h1>PORTFOLIO</h1>
+
+        </div>
+        <header class="portfolio-header">
+            <p>Beberapa proyek website, server discord dan build bot custom yang telah kami kerjakan.</p>
+        </header>
+
+        <section class="portfolio-grid">
+            <!-- Project 1 -->
+            <article class="glass-card">
+
+                <div class="glass-image">
+                    <img src="website 1.png" alt="Website Company Profile" class="website1-img">
+                </div>
+
+                <div class="glass-content">
+                    <h3>Website E-Comerce</h3>
+                    <p>Website E-comerce untuk mengembangkan bisnis anda.</p>
+                </div>
+
+            </article>
+
+
+            <!-- Project 2 -->
+            <article class="glass-card">
+
+                <div class="glass-image">
+                    <img src="wisata website.jpg" alt="Website UMKM" class="website1-img">
+                </div>
+
+                <div class="glass-content">
+                    <h3>Website Company</h3>
+                    <p>Website company profile modern untuk perusahaan konstruksi.</p>
+                </div>
+
+            </article>
+
+
+            <!-- Project 3 -->
+            <article class="glass-card">
+
+                <div class="glass-image">
+                    <img src="discord242357.jpg" alt="Website Portfolio" class="discord-img">
+                </div>
+
+                <div class="glass-content">
+                    <h3>Server Discord</h3>
+                    <p>Jasa Pembuatan server discord profesional</p>
+                </div>
+
+            </article>
+
+
+            <!-- Project 4 -->
+            <article class="glass-card">
+
+                <div class="glass-image">
+                    <img src="discord.jpg" alt="Website Portfolio" class="discord-img">
+                </div>
+
+                <div class="glass-content">
+                    <h3>Server Discord</h3>
+                    <p>Server ini di kerjakan oleh tim profesional</p>
+                </div>
+
+            </article>
+
+            <!-- Project 5 -->
+            <article class="glass-card">
+
+                <div class="glass-image">
+                    <img src="Project 3.jpg" alt="Website Portfolio" class="website1-img">
+                </div>
+
+                <div class="glass-content">
+                    <h3>Website Company</h3>
+                    <p>Website company profile modern untuk perusahaan .</p>
+                </div>
+
+            </article>
+
+            <!-- Project 6 -->
+            <article class="glass-card">
+
+                <div class="glass-image">
+                    <img src="images/project-company.jpg" alt="Website Portfolio">
+                </div>
+
+                <div class="glass-content">
+                    <h3>Website PT Maju Jaya</h3>
+                    <p>Website company profile modern untuk perusahaan konstruksi.</p>
+                </div>
+
+            </article>
+
+            <!-- Project 7 -->
+            <article class="glass-card">
+
+                <div class="glass-image">
+                    <img src="images/project-company.jpg" alt="Website Portfolio">
+                </div>
+
+                <div class="glass-content">
+                    <h3>Website PT Maju Jaya</h3>
+                    <p>Website company profile modern untuk perusahaan konstruksi.</p>
+                </div>
+
+            </article>
+
+            <!-- Project 8 -->
+            <article class="glass-card">
+
+                <div class="glass-image">
+                    <img src="images/project-company.jpg" alt="Website Portfolio">
+                </div>
+
+                <div class="glass-content">
+                    <h3>Website PT Maju Jaya</h3>
+                    <p>Website company profile modern untuk perusahaan konstruksi.</p>
+                </div>
+
+            </article>
+        </section>
+        <div class="glass-center">
+            <div class="glass-wrap">
+
+                <div class="glass-item">
+                    <ion-icon name="logo-discord"></ion-icon>
+                </div>
+
+                <div class="glass-item">
+                    <ion-icon name="logo-figma"></ion-icon>
+                </div>
+
+                <div class="glass-item">
+                    <div class="glass-item">
+                        <ion-icon name="logo-github"></ion-icon>
+                    </div>
+                </div>
+
+                <div class="glass-item">
+                    <ion-icon name="logo-html5"></ion-icon>
+                </div>
+
+                <div class="glass-item">
+                    <ion-icon name="logo-css3"></ion-icon>
+                </div>
+
+                <div class="glass-item">
+                    <ion-icon name="logo-javascript"></ion-icon>
+                </div>
+
+                <div class="glass-item">
+                    <ion-icon name="logo-react"></ion-icon>
+                </div>
+
+                <div class="glass-item">
+                    <ion-icon name="logo-web-component"></ion-icon>
+                </div>
+
+            </div>
+        </div>
+        </section>
+
+    </main>
+    <!-- PRICE -->
+    <section id="pricing">
+        <h1>PRICING</h1>
+
+        <div class="pricing-cards">
+            <!-- LANDING PAGE -->
+            <article class="card plan side">
+                <div class="sparkle sparkle-1">✦</div>
+                <div class="sparkle sparkle-2">✦</div>
+                <div class="card-header">
+                    <h3>PAKET 1</h3>
+                    <div class="price-section">
+                        <span class="price">3.500.000</span>
+                        <span class="period">IDR.</span>
+                    </div>
+                    <p class="plan-description">Landing Page Profesional.</p>
+                </div>
+
+                <button class="btn btn-secondary">BUY</button>
+
+                <div class="card-features">
+                    <h4 class="features-title">FEATURES</h4>
+                    <p class="features-subtitle"><span class="highlight">Landing page</span> berfokus konversi untuk
+                        meningkatkan penjualan secara maksimal.</p>
+                    <ul class="features-list">
+                        <li class="feature-item">Maksimal 5 section landing page</li>
+                        <li class="feature-item">Desain fokus konversi</li>
+                        <li class="feature-item">Domain & SSL 1 tahun</li>
+                        <li class="feature-item">Hosting premium 1 bulan</li>
+                        <li class="feature-item">Optimasi kecepatan loading</li>
+                        <li class="feature-item">Gambar premium legal</li>
+                        <li class="feature-item">Form lead / form kontak</li>
+                        <li class="feature-item">Tombol WhatsApp terintegrasi</li>
+                        <li class="feature-item">Maintenance hosting</li>
+                        <li class="feature-item">Backup website rutin</li>
+                        <li class="feature-item">Jaminan tanpa bug</li>
+                        <li class="feature-item">Dokumen hak cipta website (siap pengajuan DJKI)</li>
+
+                    </ul>
+                </div>
+            </article>
+            <!-- WEBSITE COMPANY PROFILE -->
+            <article class="card plan side">
+                <div class="sparkle sparkle-1">✦</div>
+                <div class="sparkle sparkle-2">✦</div>
+                <div class="card-header">
+                    <h3>PAKET 2</h3>
+
+                    <div class="price-section">
+                        <span class="price">5.900.000</span>
+                        <span class="period">IDR.</span>
+
+                    </div>
+                    <p class="plan-description">Website Company Profile.</p>
+                </div>
+
+                <button class="btn btn-secondary">BUY</button>
+
+                <div class="card-features">
+                    <h4 class="features-title">FEATURES</h4>
+                    <p class="features-subtitle">Investasi ideal untuk yang ingin tampil <span
+                            class="highlight">Bisnis</span>
+                        Profesional dan terpercaya di dunia digital.</p>
+
+                    <ul class="features-list">
+                        <li class="feature-item">Pembuatan 5–6 halaman utama</li>
+                        <li class="feature-item">Hosting premium 1 bulan</li>
+                        <li class="feature-item">Domain + SSL 1 tahun</li>
+                        <li class="feature-item">Desain web profesional dan responsif</li>
+                        <li class="feature-item">Garansi bebas error</li>
+                        <li class="feature-item">Gambar premium legal</li>
+                        <li class="feature-item">Maintenance hosting</li>
+                        <li class="feature-item">Backup website rutin</li>
+                        <li class="feature-item">Dokumen hak cipta website (siap pengajuan DJKI)</li>
+                        <li class="feature-item">Tombol chat WhatsApp</li>
+                        <li class="feature-item">Keamanan website dasar</li>
+                        <li class="feature-item">Integrasi Google Analytics</li>
+                        <li class="feature-item">Form kontak aktif</li>
+
+                    </ul>
+                </div>
+            </article>
+            <!-- WEBSITE E-COMERCE -->
+            <article class="card plan center">
+                <div class="sparkle sparkle-1">✦</div>
+                <div class="sparkle sparkle-2">✦</div>
+
+                <div class="card-header">
+                    <h3>PAKET 3</h3>
+                    <div class="price-section">
+                        <span class="price">9.800.000</span>
+                        <span class="period">IDR.</span>
+                    </div>
+                    <p class="plan-description">Website E-Commerce.</p>
+                </div>
+
+                <button class="btn btn-primary">BUY</button>
+
+                <div class="card-features">
+                    <h4 class="features-title">FEATURES</h4>
+                    <p class="features-subtitle">Solusi <span class="highlight">e-commerce</span> lengkap, siap pakai,
+                        siap berkembang, dan siap menghasilkan.</p>
+
+                    <ul class="features-list">
+                        <li class="feature-item">Maksimal 5 halaman inti</li>
+                        <li class="feature-item">Domain + SSL 1 tahun</li>
+                        <li class="feature-item">Desain web profesional dan responsif</li>
+                        <li class="feature-item">Desain web profesional dan responsif</li>
+                        <li class="feature-item">Area member lengkap (akun pelanggan)</li>
+                        <li class="feature-item">Unlimited produk + bantuan upload 20 produk awal</li>
+                        <li class="feature-item">Sistem kupon & voucher diskon</li>
+                        <li class="feature-item">Payment gateway otomatis</li>
+                        <li class="feature-item">Hosting premium 1 bulan</li>
+                        <li class="feature-item">Payment gateway otomatis</li>
+                        <li class="feature-item">Cek ongkir real-time</li>
+                        <li class="feature-item">Website e-commerce full system</li>
+                        <li class="feature-item">Premium images legal</li>
+                        <li class="feature-item">Maintenance hosting</li>
+                        <li class="feature-item">Backup hosting berkala</li>
+                        <li class="feature-item">Garansi tanpa bug</li>
+                        <li class="feature-item">Dokumen hak cipta website (siap DJKI)</li>
+                        <li class="feature-item">Tombol WhatsApp otomatis</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </section>
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonial">
+        <div class="section-header">
+            <span class="section-tag">OUR REVIEWS</span>
+            <div class="section-title-wrapper">
+                <h2 class="section-title">What Our <span class="highlight">Clients</span> Say</h2>
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="prevBtn">←</button>
+                    <button class="nav-btn" id="nextBtn">→</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonials-container">
+            <div class="testimonials-wrapper" id="testimonial">
+
+                <div class="testimonial-card">
+                    <div class="kartu-header">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="Client" class="client-avatar">
+                        <div class="company-logo">
+                            <span
+                                style="font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.8);">Website</span>
+                        </div>
+                    </div>
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">They tailor their solutions to our specific needs and goals.</p>
+                    <div class="client-info">
+                        <h4 class="client-name">Denis Slavska</h4>
+                        <p class="client-position">CTO, Ailitic<br>CTG, All New York City, New Yorks</p>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="kartu-header">
+                        <img src="https://i.pravatar.cc/150?img=33" alt="Client" class="client-avatar">
+                        <div class="company-logo">
+                            <span
+                                style="font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.8);">Website</span>
+                        </div>
+                    </div>
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">They organized their work and internal management was outstanding.</p>
+                    <div class="client-info">
+                        <h4 class="client-name">Jahan Maled</h4>
+                        <p class="client-position">Project Manager, Buildwave<br>New York City, New York</p>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="kartu-header">
+                        <img src="https://i.pravatar.cc/150?img=45" alt="Client" class="client-avatar">
+                        <div class="company-logo">
+                            <span style="font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.8);">Bot
+                                Custom</span>
+                        </div>
+                    </div>
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">Working with them was a great experience.</p>
+                    <div class="client-info">
+                        <h4 class="client-name">Jim Halpert</h4>
+                        <p class="client-position">Lead Engineering InHive Space<br>New York City, New York</p>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="kartu-header">
+                        <img src="https://i.pravatar.cc/150?img=8" alt="Client" class="client-avatar">
+                        <div class="company-logo">
+                            <span style="font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.8);">Bot
+                                Custom</span>
+                        </div>
+                    </div>
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">Exceptional service and outstanding results. Highly recommend!</p>
+                    <div class="client-info">
+                        <h4 class="client-name">Sarah Johnson</h4>
+                        <p class="client-position">CEO, TechCorp<br>San Francisco, California</p>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="kartu-header">
+                        <img src="https://i.pravatar.cc/150?img=22" alt="Client" class="client-avatar">
+                        <div class="company-logo">
+                            <span style="font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.8);">Server
+                                Discord
+                            </span>
+                        </div>
+                    </div>
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">Their innovative approach transformed our business completely.</p>
+                    <div class="client-info">
+                        <h4 class="client-name">Michael Chen</h4>
+                        <p class="client-position">Founder, StartUp X<br>Austin, Texas</p>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="kartu-header">
+                        <img src="https://i.pravatar.cc/150?img=8" alt="Client" class="client-avatar">
+                        <div class="company-logo">
+                            <span style="font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.8);">Server
+                                Discord</span>
+                        </div>
+                    </div>
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">Exceptional service and outstanding results. Highly recommend!</p>
+                    <div class="client-info">
+                        <h4 class="client-name">Sarah Johnson</h4>
+                        <p class="client-position">CEO, TechCorp<br>San Francisco, California</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE PROCESS -->
+    <section id="process" class="process-section" aria-labelledby="process-title">
+
+        <!-- Judul besar di belakang -->
+        <h1 class="section-bg-title" aria-hidden="true">PROCESS</h1>
+
+        <!-- Konten utama di depan -->
+        <div class="process-wrapper">
+
+            <header class="section-header">
+                <h2 id="process-title">Our Work Process</h2>
+
+            </header>
+
+            <div class="process-container">
+
+                <!-- Step 1 -->
+                <article class="process-card">
+
+                    <span class="step-number">01</span>
+
+                    <h3>Consult & Planning</h3>
+                    <p>
+                        Kami mendiskusikan kebutuhan, tujuan bisnis, dan konsep website
+                        yang ingin kamu bangun.
+                    </p>
+
+                </article>
+
+                <!-- Step 2 -->
+                <article class="process-card">
+
+                    <span class="step-number">02</span>
+
+                    <h3>UI/UX & Design</h3>
+                    <p>
+                        Mendesain tampilan visual, struktur halaman, dan pengalaman pengguna
+                        sebelum masuk ke tahap coding.
+                    </p>
+
+                </article>
+
+                <!-- Step 3 -->
+                <article class="process-card">
+
+                    <span class="step-number">03</span>
+
+                    <h3>Development</h3>
+                    <p>
+                        Mengubah desain menjadi kode: HTML, CSS, JavaScript, dan Framework
+                        sesuai kebutuhan proyek.
+                    </p>
+
+                </article>
+
+                <!-- Step 4 -->
+                <article class="process-card">
+
+                    <span class="step-number">04</span>
+
+                    <h3>Launch & Support</h3>
+                    <p>
+                        Website diuji, dipublikasikan, dan diberikan support maintenance
+                        setelah peluncuran.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT US -->
+
+    <div class="body-contact">
+        <svg class="decorative-lines" xmlns="http://www.w3.org/2000/svg">
+            <path class="line" d="M 80 50 Q 150 80 230 110" />
+            <circle class="line" cx="90" cy="55" r="6" />
+            <circle class="line" cx="235" cy="112" r="4" />
+            <path class="line" d="M 1120 80 Q 1050 100 980 80" />
+            <circle class="line" cx="975" cy="80" r="5" />
+            <circle class="line" cx="1010" cy="85" r="3" />
+            <path class="line" d="M 1120 650 L 950 650" />
+            <circle class="line" cx="1125" cy="650" r="5" />
+        </svg>
+
+        <section class="contact-section">
+            <div class="container">
+
+                <div class="left-section">
+                    <div class="badge">
+                        Contact
+                        <ion-icon name="chatbubbles-outline"></ion-icon>
+                    </div>
+
+                    <div class="heading">
+                        <h1>Get in touch</h1>
+                        <p>Punya pertanyaan atau membutuhkan solusi digital terintegrasi? <br> Tim kami siap membantu Anda dengan implementasi teknologi yang tepat dan efisien.</p>
+                    </div>
+
+                    <div class="contact-cards">
+
+                        <div class="contact-card">
+                            <div class="contact-card-left">
+                                <div class="contact-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                                        <path d="M3 7l9 6 9-6" />
+                                    </svg>
+                                </div>
+                                <div class="contact-info">
+                                    <h3>Email us</h3>
+                                    <p>johnnykuorov@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="arrow-button">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-card-left">
+                                <div class="contact-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    </svg>
+                                </div>
+                                <div class="contact-info">
+                                    <h3>Call us</h3>
+                                    <p>(+62) 857-1171-5259</p>
+                                </div>
+                            </div>
+                            <div class="arrow-button">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-card-left">
+                                <div class="contact-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" />
+                                        <circle cx="12" cy="12" r="4" fill="none" />
+                                        <circle cx="18" cy="6" r="1" fill="white" />
+                                    </svg>
+                                </div>
+
+                                <div class="contact-info">
+                                    <h3>Instagram</h3>
+                                    <p>_nextgen.creative</p>
+                                </div>
+                            </div>
+                            <div class="arrow-button">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                                </svg>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="right-section">
+                    <form class="form-container">
+                        <div class="form-group">
+                            <input type="text" placeholder="Name">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Message"></textarea>
+                        </div>
+                        <button class="submit-button">Submit</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+    
+</body>
+<script src="script.js"></script>
+
+</html>
